@@ -1,0 +1,188 @@
+--[=[
+ d888b   db   db d888888b .d888b.  db   db d888b. .d8b.  
+88' Y8b 88   88   `88'   VP  `8D  88   88 88  `8D d8' `8b 
+88      88ooo88    88       odD'  88ooo88 88oodD' 88ooo88 
+88  ooo 88~~~88    88     .88'    88~~~88 88~~~   88~~~88 
+88.  ~8~ 88   88   .88.   j88.    88   88 88      88   88  @uniquadev
+ Y888P  YP   YP Y888888P 888888D  YP   YP 88      YP   YP  CONVERSOR
+]=]
+
+local LMG2L = {};
+
+-- Players.LocalPlayer.PlayerGui.ScreenGui
+LMG2L["ScreenGui_1"] = Instance.new("ScreenGui", game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui"));
+LMG2L["ScreenGui_1"]["ZIndexBehavior"] = Enum.ZIndexBehavior.Sibling;
+
+-- Janela Principal (AimbotV7hard1O)
+LMG2L["Frame_2"] = Instance.new("Frame", LMG2L["ScreenGui_1"]);
+LMG2L["Frame_2"]["BorderSizePixel"] = 0;
+LMG2L["Frame_2"]["BackgroundColor3"] = Color3.fromRGB(0, 0, 0);
+-- Aumentamos ligeiramente o tamanho vertical (de 0.44076 para 0.52) para acomodar o botão do Discord perfeitamente
+LMG2L["Frame_2"]["Size"] = UDim2.new(0.29175, 0, 0.52, 0); 
+LMG2L["Frame_2"]["Position"] = UDim2.new(0.35995, 0, 0.2465, 0);
+
+-- Imagem de Fundo
+LMG2L["ImageLabel_3"] = Instance.new("ImageLabel", LMG2L["Frame_2"]);
+LMG2L["ImageLabel_3"]["BorderSizePixel"] = 0;
+LMG2L["ImageLabel_3"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+LMG2L["ImageLabel_3"]["Image"] = [[rbxassetid://93857292882982]];
+LMG2L["ImageLabel_3"]["Size"] = UDim2.new(1, 0, 1.00365, 0);
+
+LMG2L["UICorner_4"] = Instance.new("UICorner", LMG2L["ImageLabel_3"]);
+LMG2L["UICorner_5"] = Instance.new("UICorner", LMG2L["Frame_2"]);
+
+-- Borda Estilizada da Janela
+LMG2L["UIStroke_6"] = Instance.new("UIStroke", LMG2L["Frame_2"]);
+LMG2L["UIStroke_6"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
+LMG2L["UIStroke_6"]["Thickness"] = 10;
+
+LMG2L["UIAspectRatioConstraint_7"] = Instance.new("UIAspectRatioConstraint", LMG2L["Frame_2"]);
+LMG2L["UIAspectRatioConstraint_7"]["AspectRatio"] = 1.35; -- Ajustado para o novo tamanho
+
+-- Texto de Instrução Secundário (Nome Atualizado)
+LMG2L["TextLabel_8"] = Instance.new("TextLabel", LMG2L["Frame_2"]);
+LMG2L["TextLabel_8"]["TextWrapped"] = true;
+LMG2L["TextLabel_8"]["BorderSizePixel"] = 0;
+LMG2L["TextLabel_8"]["TextScaled"] = true;
+LMG2L["TextLabel_8"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+LMG2L["TextLabel_8"]["TextColor3"] = Color3.fromRGB(0, 0, 0);
+LMG2L["TextLabel_8"]["BackgroundTransparency"] = 1;
+LMG2L["TextLabel_8"]["Size"] = UDim2.new(0.72464, 0, 0.13139, 0);
+LMG2L["TextLabel_8"]["Text"] = [[SELECIONE A VERSÃO DO AimbotV7hard1O!]];
+LMG2L["TextLabel_8"]["Position"] = UDim2.new(0.14976, 0, 0.40, 0);
+
+-- Texto de Instrução Principal
+LMG2L["TextLabel_9"] = Instance.new("TextLabel", LMG2L["TextLabel_8"]);
+LMG2L["TextLabel_9"]["TextWrapped"] = true;
+LMG2L["TextLabel_9"]["BorderSizePixel"] = 0;
+LMG2L["TextLabel_9"]["TextScaled"] = true;
+LMG2L["TextLabel_9"]["BackgroundColor3"] = Color3.fromRGB(0, 0, 0);
+LMG2L["TextLabel_9"]["TextColor3"] = Color3.fromRGB(255, 255, 255);
+LMG2L["TextLabel_9"]["BackgroundTransparency"] = 1;
+LMG2L["TextLabel_9"]["Size"] = UDim2.new(1.13068, 0, 1, 0);
+LMG2L["TextLabel_9"]["Text"] = [[ESCOLHA A VERSÃO DO HUB!]];
+LMG2L["TextLabel_9"]["Position"] = UDim2.new(-0.08621, 0, -0.60728, 0);
+
+-- Botão: PORTUGUÊS - BR
+LMG2L["Português_a"] = Instance.new("TextButton", LMG2L["Frame_2"]);
+LMG2L["Português_a"]["TextWrapped"] = true;
+LMG2L["Português_a"]["BorderSizePixel"] = 0;
+LMG2L["Português_a"]["TextScaled"] = true;
+LMG2L["Português_a"]["TextColor3"] = Color3.fromRGB(255, 0, 0);
+LMG2L["Português_a"]["BackgroundColor3"] = Color3.fromRGB(59, 59, 59);
+LMG2L["Português_a"]["Size"] = UDim2.new(0.86957, 0, 0.11679, 0);
+LMG2L["Português_a"]["Text"] = [[PORTUGUÊS - BR]];
+LMG2L["Português_a"]["Name"] = [[Português]];
+LMG2L["Português_a"]["Position"] = UDim2.new(0.08696, 0, 0.58, 0);
+
+LMG2L["UICorner_b"] = Instance.new("UICorner", LMG2L["Português_a"]);
+
+-- Botão: INGLÊS
+LMG2L["Inglês_c"] = Instance.new("TextButton", LMG2L["Frame_2"]); -- Mudado o parent para o Frame principal para melhor alinhamento
+LMG2L["Inglês_c"]["TextWrapped"] = true;
+LMG2L["Inglês_c"]["BorderSizePixel"] = 0;
+LMG2L["Inglês_c"]["TextScaled"] = true;
+LMG2L["Inglês_c"]["TextColor3"] = Color3.fromRGB(255, 0, 0);
+LMG2L["Inglês_c"]["BackgroundColor3"] = Color3.fromRGB(59, 59, 59);
+LMG2L["Inglês_c"]["Size"] = UDim2.new(0.86957, 0, 0.11679, 0);
+LMG2L["Inglês_c"]["Text"] = [[INGLÊS]];
+LMG2L["Inglês_c"]["Name"] = [[Inglês]];
+LMG2L["Inglês_c"]["Position"] = UDim2.new(0.08696, 0, 0.72, 0);
+
+LMG2L["UICorner_d"] = Instance.new("UICorner", LMG2L["Inglês_c"]);
+
+-- NOVO Botão: DISCORD
+LMG2L["Discord_btn"] = Instance.new("TextButton", LMG2L["Frame_2"]);
+LMG2L["Discord_btn"]["TextWrapped"] = true;
+LMG2L["Discord_btn"]["BorderSizePixel"] = 0;
+LMG2L["Discord_btn"]["TextScaled"] = true;
+LMG2L["Discord_btn"]["TextColor3"] = Color3.fromRGB(255, 255, 255);
+LMG2L["Discord_btn"]["BackgroundColor3"] = Color3.fromRGB(88, 101, 242); -- Cor oficial do Discord
+LMG2L["Discord_btn"]["Size"] = UDim2.new(0.86957, 0, 0.11679, 0);
+LMG2L["Discord_btn"]["Text"] = [[COPIAR DISCORD]];
+LMG2L["Discord_btn"]["Name"] = [[Discord]];
+LMG2L["Discord_btn"]["Position"] = UDim2.new(0.08696, 0, 0.86, 0);
+
+LMG2L["UICorner_discord"] = Instance.new("UICorner", LMG2L["Discord_btn"]);
+
+-- Botão: Fechar (X)
+LMG2L["Fechar_e"] = Instance.new("TextButton", LMG2L["Frame_2"]);
+LMG2L["Fechar_e"]["TextWrapped"] = true;
+LMG2L["Fechar_e"]["BorderSizePixel"] = 0;
+LMG2L["Fechar_e"]["TextScaled"] = true;
+LMG2L["Fechar_e"]["BackgroundColor3"] = Color3.fromRGB(255, 0, 0);
+LMG2L["Fechar_e"]["Size"] = UDim2.new(0.08213, 0, 0.12409, 0);
+LMG2L["Fechar_e"]["Text"] = [[X]];
+LMG2L["Fechar_e"]["Name"] = [[Fechar]];
+LMG2L["Fechar_e"]["Position"] = UDim2.new(0.89855, 0, 0.0219, 0);
+
+LMG2L["UIStroke2_f"] = Instance.new("UIStroke", LMG2L["Fechar_e"]);
+LMG2L["UIStroke2_f"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
+LMG2L["UIStroke2_f"]["Name"] = [[UIStroke2]];
+LMG2L["UIStroke2_f"]["Thickness"] = 3;
+
+LMG2L["UICorner_10"] = Instance.new("UICorner", LMG2L["Fechar_e"]);
+LMG2L["UIStroke_11"] = Instance.new("UIStroke", LMG2L["Fechar_e"]);
+
+-- ==========================================
+-- SISTEMA DE ATIVAÇÃO DOS BOTÕES
+-- ==========================================
+do
+    local screenGui = LMG2L["ScreenGui_1"]
+    local portuguesBtn = LMG2L["Português_a"]
+    local inglesBtn = LMG2L["Inglês_c"]
+    local discordBtn = LMG2L["Discord_btn"]
+    local fecharBtn = LMG2L["Fechar_e"]
+
+    -- Carrega o script em Português
+    if portuguesBtn and portuguesBtn:IsA("TextButton") then
+        portuguesBtn.MouseButton1Click:Connect(function()
+            local ok, err = pcall(function()
+                loadstring(game:HttpGet("https://raw.githubusercontent.com/phzlyp7-sys/7zRep/refs/heads/main/README.md"))()
+            end)
+            if not ok then
+                warn("Erro ao iniciar AimbotV7hard1O (PT):", err)
+            end
+        end)
+    end
+
+    -- Carrega o script em Inglês
+    if inglesBtn and inglesBtn:IsA("TextButton") then
+        inglesBtn.MouseButton1Click:Connect(function()
+            local ok, err = pcall(function()
+                loadstring(game:HttpGet("https://raw.githubusercontent.com/phzlyp7-sys/7zRep2/refs/heads/main/README.md"))()
+            end)
+            if not ok then
+                warn("Erro ao iniciar AimbotV7hard1O (EN):", err)
+            end
+        end)
+    end
+
+    -- Lógica do Botão do Discord (Copia o link enviado)
+    if discordBtn and discordBtn:IsA("TextButton") then
+        discordBtn.MouseButton1Click:Connect(function()
+            local link = "https://discord.gg/A2dhzBEBy"
+            
+            -- Tenta usar a função de cópia padrão de exploits do Roblox (Synapse, Electron, etc.)
+            if setclipboard then
+                setclipboard(link)
+                discordBtn.Text = "COPIADO!"
+                task.wait(2)
+                discordBtn.Text = "COPIAR DISCORD"
+            else
+                discordBtn.Text = "Erro: Sem suporte a Clipboard"
+            end
+        end)
+    end
+
+    -- Fecha a interface gráfica
+    if fecharBtn and fecharBtn:IsA("TextButton") then
+        fecharBtn.MouseButton1Click:Connect(function()
+            if screenGui then
+                screenGui.Enabled = false
+            end
+        end)
+    end
+end
+
+return LMG2L["ScreenGui_1"];
